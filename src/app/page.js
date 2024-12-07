@@ -7,7 +7,7 @@ export default async function Home() {
       {/* Hero Section */}
       <div className="flex flex-col items-center justify-center px-4 py-20 text-center">
         <h1 className="text-4xl md:text-6xl font-bold text-indigo-600 dark:text-indigo-400 mb-6">
-          Your App Name
+          macadamia Wallet for iOS
         </h1>
         <p className="text-xl text-gray-700 dark:text-gray-300 max-w-2xl mb-8">
           A powerful solution that helps you achieve amazing things. Discover how our features can transform your workflow.
