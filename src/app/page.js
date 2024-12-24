@@ -10,17 +10,17 @@ export default async function Home() {
           macadamia Wallet for iOS
         </h1>
         <p className="text-2xl text-gray-200 max-w-2xl mb-12">
-          The first native iOS wallet for the <a href="https://cashu.space" className="text-white hover:text-gray-300 underline decoration-2 underline-offset-2">cashu</a> ecash protocol.
+          The first native iOS wallet for the <a href="https://cashu.space" className="text-white hover:text-gray-300 underline decoration-2 underline-offset-2">Cashu</a> ecash protocol.
         </p>
         <div className="flex gap-4">
           <a
-            href="#"
+            href="https://testflight.apple.com/join/RMU6PaRu"
             className="px-8 py-3 bg-gray-800 text-white text-lg font-medium rounded-lg hover:bg-gray-700 transition"
           >
-            Get Started
+            Join the TestFlight Beta
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/zeugmaster/macadamia"
             className="px-8 py-3 bg-gray-800 text-white text-lg font-medium rounded-lg hover:bg-gray-700 transition flex items-center gap-2"
           >
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -47,10 +47,10 @@ export default async function Home() {
           </div>
           <div className="w-full md:w-1/2">
             <h2 className="text-4xl font-bold text-white mb-4">
-              Powerful Feature One
+            Introducing macadamia: Your Native iOS Cashu Wallet
             </h2>
             <p className="text-xl text-gray-300">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+            macadamia is a native iOS wallet designed for Cashu, an open-source Chaumian ecash protocol built for Bitcoin. Cashu enables private, instant, and secure digital transactions by utilizing blind signatures to preserve user privacy.
             </p>
           </div>
         </div>
@@ -69,10 +69,10 @@ export default async function Home() {
           </div>
           <div className="w-full md:w-1/2">
             <h2 className="text-4xl font-bold text-white mb-4">
-              Amazing Feature Two
+            Key Features
             </h2>
             <p className="text-xl text-gray-300">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+            macadamia supports essential Cashu operations, including minting tokens, sending and receiving payments, melting tokens to pay Lightning Network invoices, and restoring wallet balances using a 12-word mnemonic seed phrase backup. This functionality allows users to manage their digital cash seamlessly on their iOS devices.
             </p>
           </div>
         </div>
@@ -91,14 +91,48 @@ export default async function Home() {
           </div>
           <div className="w-full md:w-1/2">
             <h2 className="text-4xl font-bold text-white mb-4">
-              Innovative Feature Three
+            Getting Started with macadamia
             </h2>
             <p className="text-xl text-gray-300">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.
+            Currently in early beta, macadamia is available for testing via TestFlight. Users are advised to experiment with small amounts of sats due to potential bugs. Join the discussion and provide feedback through the dedicated Telegram channel to contribute to the app's development and improvement.
             </p>
           </div>
         </div>
       </div>
+
+      {/* Footer Section */}
+      <footer className="bg-gray-900 mt-auto">
+        <div className="max-w-7xl mx-auto px-8 py-12">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-8 text-gray-300">
+            <a 
+              href="https://t.me/macadamiawallet" 
+              className="hover:text-white transition"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Telegram Channel
+            </a>
+            <a 
+              href="/privacy" 
+              className="hover:text-white transition"
+            >
+              Privacy Policy
+            </a>
+            <a 
+              href="/faq" 
+              className="hover:text-white transition"
+            >
+              FAQs
+            </a>
+            <a 
+              href="/support" 
+              className="hover:text-white transition"
+            >
+              Support
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
