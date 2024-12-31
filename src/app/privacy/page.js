@@ -14,24 +14,72 @@ export default function Privacy() {
       <div className="max-w-7xl mx-auto px-8 md:px-12 py-16">
         <div className="prose prose-invert max-w-none">
           <div className="text-xl text-gray-300">
-            <h2 className="text-4xl font-bold text-white mb-8">
-              Our Commitment to Privacy
-            </h2>
-            <p className="mb-6">
-              Last updated: [Date]
-            </p>
-            <p className="mb-6">
-              At macadamia, we take your privacy seriously. This policy describes what information we collect and how we use it.
+            <p className="mb-8">
+              <strong>Effective Date:</strong> January 1, 2025
             </p>
             
-            <h2 className="text-4xl font-bold text-white mb-8 mt-12">
-              Information We Collect
-            </h2>
-            <p className="mb-6">
-              [Your privacy policy content here]
+            <p className="mb-12">
+              <strong>Macadamia Wallet</strong>, developed by <strong>cypherbase UG (haftungsbeschränkt)</strong>, 
+              is committed to protecting your privacy. This Privacy Policy explains how we handle your information.
             </p>
-            
-            {/* Add more sections as needed */}
+
+            <h2 className="text-4xl font-bold text-white mb-6">
+              No Data Collection
+            </h2>
+            <p className="mb-4">
+              Macadamia Wallet is designed to prioritize your privacy. We do not collect, store, or share any personal 
+              or non-personal information about you. This includes but is not limited to:
+            </p>
+            <ul className="list-disc pl-6 mb-12">
+              <li>Personal data such as your name, email address, or phone number</li>
+              <li>Financial data, transaction history, or wallet addresses</li>
+              <li>Device data, including IP addresses, location, or usage statistics</li>
+            </ul>
+
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Local-Only Functionality
+            </h2>
+            <p className="mb-12">
+              All features of Macadamia Wallet operate entirely on your device. Any data generated while using the app 
+              is stored locally and is never transmitted to external servers or third parties.
+            </p>
+
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Third-Party Services
+            </h2>
+            <p className="mb-12">
+              Macadamia Wallet does not integrate with third-party services, analytics providers, or advertising networks.
+            </p>
+
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Your Responsibilities
+            </h2>
+            <p className="mb-12">
+              As a user, you are responsible for safeguarding your wallet keys and any sensitive information associated 
+              with your cryptocurrency assets. We recommend taking appropriate security measures to protect your device and data.
+            </p>
+
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Changes to This Privacy Policy
+            </h2>
+            <p className="mb-12">
+              We reserve the right to update this Privacy Policy as needed to reflect changes in legal requirements or app 
+              functionality. Any updates will be effective immediately upon posting to this page.
+            </p>
+
+            <h2 className="text-4xl font-bold text-white mb-6">
+              Contact Us
+            </h2>
+            <p className="mb-4">
+              If you have any questions or concerns about this Privacy Policy, please contact us at:
+            </p>
+            <p className="mb-4">
+              <strong>cypherbase UG (haftungsbeschränkt)</strong>
+            </p>
+            <p className="mb-4">
+              Kolonnenstraße 8, 10827 Berlin<br />
+              support [at] macadamia.app
+            </p>
           </div>
         </div>
       </div>
