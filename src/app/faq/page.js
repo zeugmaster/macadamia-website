@@ -42,6 +42,27 @@ export default function FAQ() {
               While we prioritize security, please note that macadamia is currently in beta. We recommend starting with small amounts while testing the app.
             </p>
           </div>
+
+          {/* FAQ Item */}
+          <div className="bg-gray-800/50 rounded-lg p-8">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              The wallet says a mint is "unknown". What does that mean?
+            </h2>
+            <p className="text-xl text-gray-300">
+              To protect the user from potentially malicious mints, the wallet will ask you whether you trust the mint and prompt you to add it. In the future you will be able to simply swap ecash to your preffered mint that is already in the wallet.
+            </p>
+          </div>
+
+          {/* FAQ Item */}
+          <div className="bg-gray-800/50 rounded-lg p-8">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              I get an error saying "outputs have already been signed before" or "Already Spent".
+              What should I do?
+            </h2>
+            <p className="text-xl text-gray-300">
+              This error indicates an inconsistency in the wallets database. Restoring the wallet with its current backup seed phrase will let you use the ecash again. Please report such cases so we can quickly fix the issue. 
+            </p>
+          </div>
         </div>
       </div>
     </Layout>

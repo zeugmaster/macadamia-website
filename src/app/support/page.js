@@ -54,7 +54,7 @@ export default function Support() {
             Email Support
           </h2>
           <p className="text-xl text-gray-300 mb-8">
-            For private inquiries, please reach out to our support team via email.
+            For private inquiries, please reach out to the maintainer via email.
           </p>
           <a
             href="mailto:support@example.com"
