@@ -8,6 +8,12 @@ export default function Layout({ children }) {
         <div className="max-w-7xl mx-auto px-8 py-12">
           <div className="flex flex-col md:flex-row justify-center items-center gap-8 text-gray-300">
             <a 
+              href="/" 
+              className="hover:text-white transition"
+            >
+              Home
+            </a>
+            <a 
               href="https://t.me/macadamiawallet" 
               className="hover:text-white transition"
               target="_blank"
