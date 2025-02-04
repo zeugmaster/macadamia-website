@@ -14,10 +14,13 @@ export default async function Home() {
         </p>
         <div className="flex gap-4">
           <a
-            href="https://testflight.apple.com/join/RMU6PaRu"
-            className="px-8 py-3 bg-gray-800 text-white text-lg font-medium rounded-lg hover:bg-gray-700 transition"
+            href="https://apps.apple.com/us/app/macadamia-wallet/id6738696700"
+            className="px-8 py-3 bg-gray-800 text-white text-lg font-medium rounded-lg hover:bg-gray-700 transition flex items-center gap-2"
           >
-            Join the TestFlight Beta
+            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.94 5.19A4.38 4.38 0 0 0 16 2.5a4.38 4.38 0 0 0-2.91 1.5 4.09 4.09 0 0 0-1.03 2.64 3.67 3.67 0 0 0 2.88-1.45zm2.52 7.44a4.51 4.51 0 0 1 2.16-3.81 4.66 4.66 0 0 0-3.66-2c-1.56-.16-3.04.91-3.83.91-.79 0-2-.89-3.3-.86-1.7.02-3.26.98-4.13 2.5-1.77 3.04-.45 7.55 1.26 10.01.84 1.21 1.84 2.58 3.15 2.53 1.26-.05 1.74-.82 3.26-.82 1.52 0 1.95.82 3.28.79 1.35-.02 2.21-1.23 3.04-2.44.96-1.4 1.35-2.75 1.37-2.82-.03-.01-2.63-1.01-2.65-4 -.02-2.5 2.04-3.7 2.14-3.76z"/>
+            </svg>
+            App Store
           </a>
           <a
             href="https://github.com/zeugmaster/macadamia"
