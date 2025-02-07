@@ -63,6 +63,23 @@ export default function FAQ() {
               This error indicates an inconsistency in the wallets database. Restoring the wallet with its current backup seed phrase will let you use the ecash again. Please report such cases so we can quickly fix the issue. 
             </p>
           </div>
+
+          {/* FAQ Item */}
+          <div className="bg-gray-800/50 rounded-lg p-8">
+            <h2 className="text-4xl font-bold text-white mb-4">
+              The app crashed. What should I do?
+            </h2>
+            <p className="text-xl text-gray-300 mb-4">
+              macadamia is currently in beta and some early versions might be unstable. 
+              We are working hard to make sure the wallet is reliable and crash reports are very valuable. 
+              If you have diagnostics sharing enabled they will be submitted automatically but you can also send them manually or include the crash report in a GitHub issue.
+              </p>
+
+              <p className="text-xl text-gray-300">
+              To avoid any further issues with your current installation, please double check that you have your seed phrase backup saved, 
+              then delete the app, reinstall the latest version from the App Store and restore the balance using your seed phrase.
+            </p>
+          </div>
         </div>
       </div>
     </Layout>
