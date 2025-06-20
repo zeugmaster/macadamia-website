@@ -9,7 +9,7 @@ export default function TokenAuthenticity() {
           Token Authenticity
         </h1>
         <p className="text-2xl text-gray-200 max-w-3xl mb-12">
-          Understanding how macadamia ensures the authenticity and security of your Cashu tokens
+          How DLEQ verification ensures your Cashu tokens are authentic and private
         </p>
       </div>
 
@@ -19,67 +19,40 @@ export default function TokenAuthenticity() {
           {/* Section 1 */}
           <div className="bg-gray-800/50 rounded-lg p-8">
             <h2 className="text-4xl font-bold text-white mb-4">
-              How Cashu Token Authenticity Works
+              What is DLEQ Verification?
             </h2>
             <p className="text-xl text-gray-300 mb-6">
-              Cashu tokens use cryptographic proofs to ensure authenticity. Each token contains a blind signature from a trusted mint, which proves that the token was legitimately issued without revealing the token's value or the user's identity.
+              DLEQ (Discrete Logarithm Equality) verification is a cryptographic proof that ensures a Cashu token was created using the original private keys of the mint that issued it. This verification proves that the token is authentic and hasn't been tampered with.
             </p>
             <p className="text-xl text-gray-300">
-              When you receive tokens in macadamia, the wallet automatically verifies these cryptographic proofs to ensure the tokens are authentic and haven't been tampered with.
+              When you receive a token, DLEQ verification allows you to confirm that the mint's signature is valid without revealing any information about the token's value or your identity.
             </p>
           </div>
 
           {/* Section 2 */}
           <div className="bg-gray-800/50 rounded-lg p-8">
             <h2 className="text-4xl font-bold text-white mb-4">
-              Mint Verification
+              Preventing Mint Fingerprinting
             </h2>
             <p className="text-xl text-gray-300 mb-6">
-              macadamia maintains a list of trusted mints and their public keys. When you receive tokens from an unknown mint, the wallet will prompt you to verify and add the mint to your trusted list.
+              One of the key benefits of DLEQ verification is that it prevents the mint from fingerprinting your tokens. Without DLEQ, a malicious mint could potentially create unique signatures for different users, allowing them to track and identify individual token holders.
             </p>
             <p className="text-xl text-gray-300">
-              This verification process helps protect you from potentially malicious mints while giving you control over which mints you trust with your funds.
+              DLEQ ensures that all tokens from a mint use the same cryptographic structure, making it impossible for the mint to distinguish between different users' tokens. This preserves your privacy and prevents any form of surveillance or tracking.
             </p>
           </div>
 
           {/* Section 3 */}
           <div className="bg-gray-800/50 rounded-lg p-8">
             <h2 className="text-4xl font-bold text-white mb-4">
-              Double-Spending Protection
+              Current State of Support
             </h2>
             <p className="text-xl text-gray-300 mb-6">
-              Cashu tokens are protected against double-spending through the use of unique identifiers and cryptographic commitments. Each token can only be spent once, and the network prevents any attempt to spend the same token multiple times.
+              While DLEQ verification is a crucial security feature for Cashu tokens, it's important to note that these verifications are not yet universally supported across all mints and wallets in the ecosystem.
             </p>
             <p className="text-xl text-gray-300">
-              macadamia automatically handles this protection, ensuring that your transactions are secure and that you can't accidentally double-spend your tokens.
+              Some mints may not implement DLEQ verification, and some wallets may not perform these checks. This means that while DLEQ provides strong security guarantees when properly implemented, the level of protection you receive may vary depending on which mints and wallets you use.
             </p>
-          </div>
-
-          {/* Section 4 */}
-          <div className="bg-gray-800/50 rounded-lg p-8">
-            <h2 className="text-4xl font-bold text-white mb-4">
-              Privacy-Preserving Verification
-            </h2>
-            <p className="text-xl text-gray-300 mb-6">
-              One of the key features of Cashu is that token verification can be performed without revealing the token's value or the user's identity. This means you can prove your tokens are authentic while maintaining complete privacy.
-            </p>
-            <p className="text-xl text-gray-300">
-              macadamia implements these privacy-preserving verification methods, ensuring that your financial privacy is maintained while still providing robust security guarantees.
-            </p>
-          </div>
-
-          {/* Section 5 */}
-          <div className="bg-gray-800/50 rounded-lg p-8">
-            <h2 className="text-4xl font-bold text-white mb-4">
-              Best Practices for Token Security
-            </h2>
-            <div className="text-xl text-gray-300 space-y-4">
-              <p>• Only accept tokens from mints you trust or have verified</p>
-              <p>• Keep your wallet and seed phrase secure</p>
-              <p>• Regularly update macadamia to the latest version</p>
-              <p>• Report any suspicious activity or potential security issues</p>
-              <p>• Use small amounts for testing before handling larger transactions</p>
-            </div>
           </div>
         </div>
       </div>
