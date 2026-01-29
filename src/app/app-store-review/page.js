@@ -20,7 +20,7 @@ export default function AppStoreReview() {
           </h2>
           <div className="text-lg text-gray-300 space-y-4">
             <p>
-              Attached you can find a selection of QR codes for testing application functionality.
+              Below you can find a selection of QR codes for testing application functionality.
             </p>
             <p>
               Two of them contain ecash tokens, the third is a QR code for a Lightning Network invoice.
@@ -32,15 +32,9 @@ export default function AppStoreReview() {
               The unified QR scanner on the main wallet page supports both types and shows the relevant UI if a valid scan was performed.
             </p>
             <p>
-              I will also update the review notes accordingly.
-            </p>
-            <p>
               Please do not hesitate to reach out with any additional questions.
             </p>
-            <p className="pt-2">
-              <strong>Best regards,</strong><br />
-              <strong>Dario Lass</strong>
-            </p>
+
           </div>
         </div>
 
