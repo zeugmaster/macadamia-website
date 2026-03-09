@@ -27,6 +27,88 @@ function CopyButton({ text }) {
   );
 }
 
+function LightningSection() {
+  const [invoice, setInvoice] = useState('');
+  const [state, setState] = useState({ status: 'idle', paymentHash: null, paidFrom: null, error: null });
+
+  async function handlePay() {
+    const trimmed = invoice.trim();
+    if (!trimmed) return;
+    setState({ status: 'loading', paymentHash: null, paidFrom: null, error: null });
+    try {
+      const res = await fetch('/api/pay-invoice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bolt11: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error ?? data?.message ?? `Payment failed (${res.status})`);
+      }
+      setState({ status: 'success', paymentHash: data.payment_hash, paidFrom: data.paid_from, error: null });
+    } catch (err) {
+      setState({ status: 'error', paymentHash: null, paidFrom: null, error: err.message });
+    }
+  }
+
+  function handleReset() {
+    setInvoice('');
+    setState({ status: 'idle', paymentHash: null, paidFrom: null, error: null });
+  }
+
+  return (
+    <div className="mt-6 border-t border-gray-700 pt-6">
+      <p className="text-gray-400 text-sm font-semibold uppercase tracking-widest mb-3">
+        Alternative — Mint via Lightning
+      </p>
+      <p className="text-gray-400 text-sm mb-4">
+        In macadamia, add <span className="text-gray-200 font-mono text-xs">mint1.regtest.macadamia.cash</span> as a mint, then go to <strong className="text-gray-200">Receive → Lightning</strong>, enter an amount, and copy the bolt11 invoice the app generates. Paste it below and tap <strong className="text-gray-200">Pay Invoice</strong> — the faucet will settle it so the mint releases ecash to your wallet.
+      </p>
+
+      {state.status !== 'success' && (
+        <div className="flex flex-col gap-3">
+          <textarea
+            value={invoice}
+            onChange={(e) => setInvoice(e.target.value)}
+            placeholder="lnbcrt1u1p..."
+            rows={3}
+            className="w-full bg-gray-900/70 border border-gray-700 focus:border-gray-500 outline-none rounded-lg px-4 py-3 text-gray-200 text-xs font-mono placeholder-gray-600 resize-none transition"
+          />
+          <button
+            onClick={handlePay}
+            disabled={!invoice.trim() || state.status === 'loading'}
+            className="self-start px-5 py-2 bg-yellow-600 hover:bg-yellow-500 disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold rounded-lg text-sm transition"
+          >
+            {state.status === 'loading' ? 'Paying…' : 'Pay Invoice'}
+          </button>
+          {state.status === 'error' && (
+            <p className="text-red-400 text-sm">{state.error}</p>
+          )}
+        </div>
+      )}
+
+      {state.status === 'success' && (
+        <div className="bg-green-900/30 border border-green-700/40 rounded-lg px-5 py-4">
+          <p className="text-green-300 font-semibold mb-1">Invoice paid!</p>
+          <p className="text-gray-400 text-xs">
+            The mint has been notified. Switch back to macadamia — your balance should update within a few seconds.
+          </p>
+          {state.paidFrom && (
+            <p className="text-gray-500 text-xs mt-2">Paid via {state.paidFrom}</p>
+          )}
+          <button
+            onClick={handleReset}
+            className="mt-3 px-4 py-1.5 text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 rounded-lg transition"
+          >
+            Pay another invoice
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
 function EcashSection() {
   const [state, setState] = useState({ status: 'idle', token: null, amount: null, error: null });
 
@@ -74,21 +156,7 @@ function EcashSection() {
             Each token is single-use. If the code below has already been spent, tap <strong className="text-gray-200">Refresh</strong> to generate a new one.
           </p>
 
-          <details className="mt-6 group">
-            <summary className="cursor-pointer text-gray-400 text-sm select-none hover:text-gray-200 transition list-none flex items-center gap-2">
-              <span className="group-open:hidden">▶</span>
-              <span className="hidden group-open:inline">▼</span>
-              Alternative: Lightning Network invoice
-            </summary>
-            <div className="mt-3 pl-4 border-l border-gray-700 text-gray-400 text-sm space-y-2">
-              <p>
-                The same QR scanner also accepts bolt11 Lightning invoices. Create an invoice in any Lightning wallet, scan it with macadamia, and the app will melt ecash to pay it.
-              </p>
-              <p>
-                This path requires the wallet to already hold a balance, so the ecash top-up above is the better first step.
-              </p>
-            </div>
-          </details>
+          <LightningSection />
         </div>
 
         {/* Right: QR */}
@@ -147,13 +215,13 @@ function DistributeSection() {
         Distribute Feature
       </h2>
       <p className="text-gray-300 mb-6">
-        macadamia lets you spread your balance across multiple mints according to percentage allocations you define. When the actual balances drift from your targets, tapping <strong className="text-white">Distribute</strong> rebalances them automatically — moving sats between mints via Lightning Network payments in the background.
+        macadamia lets you spread your balance across multiple mints according to percentage allocations you define. When your actual balances drift from those targets, you can navigate to <strong className="text-white">Mints → Distribute</strong> and initiate a rebalance — the app will move sats between mints via Lightning Network payments until each mint matches your configured allocation.
       </p>
 
       {/* Mint list */}
       <h3 className="text-lg font-semibold text-white mb-3">Step 1 — Add the regtest mints</h3>
       <p className="text-gray-300 mb-4 text-sm">
-        You need at least two mints to try distribution. Mint 1 was already added when you received the ecash token. Add mints 2 and 3 by navigating to <strong className="text-white">Settings → Mints → Add Mint</strong> and pasting each URL:
+        You need at least two mints to try distribution. Mint 1 was already added when you received the ecash token. Add mints 2 and 3 by navigating to <strong className="text-white">Mints → Add Mint</strong> and pasting each URL:
       </p>
       <div className="space-y-3 mb-8">
         {MINTS.map(({ url, note }) => (
@@ -167,15 +235,15 @@ function DistributeSection() {
       {/* Steps */}
       <h3 className="text-lg font-semibold text-white mb-3">Step 2 — Set your target allocations</h3>
       <ol className="list-decimal list-inside space-y-2 text-gray-300 text-sm mb-8">
-        <li>Open the <strong className="text-white">Distribute</strong> tab (bottom navigation).</li>
-        <li>You will see each of your mints listed with a percentage slider or input.</li>
+        <li>Navigate to <strong className="text-white">Mints → Distribute</strong>.</li>
+        <li>You will see each of your mints listed with a percentage input.</li>
         <li>Set target percentages that add up to 100 — for example 50 % / 25 % / 25 % across the three regtest mints.</li>
       </ol>
 
-      <h3 className="text-lg font-semibold text-white mb-3">Step 3 — Trigger a distribution</h3>
+      <h3 className="text-lg font-semibold text-white mb-3">Step 3 — Initiate a distribution</h3>
       <ol className="list-decimal list-inside space-y-2 text-gray-300 text-sm mb-8">
         <li>Tap <strong className="text-white">Distribute</strong>. The app calculates how many sats need to move between mints to match your targets.</li>
-        <li>macadamia melts ecash at one mint into a Lightning payment and immediately mints new ecash at the destination mint — all in one flow.</li>
+        <li>macadamia melts ecash at one mint into a Lightning payment and mints new ecash at the destination mint.</li>
         <li>After the operation completes, each mint balance reflects the allocation you configured.</li>
       </ol>
 
