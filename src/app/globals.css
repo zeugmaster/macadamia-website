@@ -2,11 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fix white background in safe areas on mobile */
-html {
-  background-color: #000000;
+@font-face {
+  font-family: 'SF Pro Expanded';
+  src: local('SF Pro Expanded'), local('Arial Black');
+}
+
+:root {
+  --bg-pure: #000000;
+  --text-silver: #e2e2e2;
+  --border-white-5: rgba(255, 255, 255, 0.05);
+  --border-white-10: rgba(255, 255, 255, 0.1);
+}
+
+html,
+body {
+  background-color: var(--bg-pure);
+  color: #ffffff;
 }
 
 body {
-  background-color: #000000;
+  font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+@layer components {
+  .sf-expanded {
+    font-family: 'SF Pro Expanded', var(--font-inter), 'Inter', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-transform: none;
+  }
+
+  .glass-nav {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-white-5);
+  }
+
+  .section-border {
+    border: 1px solid var(--border-white-5);
+  }
+
+  .hero-glow {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0) 60%);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+}
+
+@layer utilities {
+  .snap-page {
+    scroll-snap-type: y mandatory;
+  }
+
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }

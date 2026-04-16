@@ -38,3 +38,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw screenshot uploads (processed copies live under public/screenshots/)
+/screenshots/
