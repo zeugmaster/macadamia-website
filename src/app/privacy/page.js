@@ -1,4 +1,4 @@
-import Layout from '../components/Layout';
+export const metadata = { title: 'Privacy policy' };
 
 const SECTIONS = [
   {
@@ -62,77 +62,51 @@ const SECTIONS = [
 
 export default function Privacy() {
   return (
-    <Layout>
-      <section className="px-6 md:px-8 pt-24 pb-12 max-w-4xl mx-auto">
-        <span className="eyebrow block mb-4">Legal</span>
-        <h1 className="sf-expanded text-5xl md:text-7xl leading-[0.95] mb-6">
-          Privacy Policy.
-        </h1>
-        <p className="text-gray-500 text-sm tracking-widest uppercase">
-          Effective Date · January 7, 2024
-        </p>
-      </section>
+    <article className="document">
+      <h1>Privacy policy</h1>
+      <p>Effective January 7, 2024</p>
+      <p>
+        cypherbase UG built the macadamia app as an Open Source app. This SERVICE is
+        provided by cypherbase UG at no cost and is intended for use as is.
+      </p>
+      <p>
+        This page is used to inform visitors regarding our policies with the collection,
+        use, and disclosure of Personal Information if anyone decided to use our Service.
+      </p>
+      <p>
+        If you choose to use our Service, then you agree to the collection and use of
+        information in relation to this policy. The Personal Information that we collect
+        is used for providing and improving the Service. We will not use or share your
+        information with anyone except as described in this Privacy Policy.
+      </p>
+      <p>
+        The terms used in this Privacy Policy have the same meanings as in our Terms and
+        Conditions, which are accessible at macadamia unless otherwise defined in this
+        Privacy Policy.
+      </p>
 
-      <section className="px-6 md:px-8 pb-24 max-w-4xl mx-auto">
-        <div className="space-y-6 text-gray-400 text-base md:text-lg leading-relaxed mb-16">
-          <p>
-            cypherbase UG built the macadamia app as an Open Source app. This SERVICE is
-            provided by cypherbase UG at no cost and is intended for use as is.
-          </p>
-          <p>
-            This page is used to inform visitors regarding our policies with the collection,
-            use, and disclosure of Personal Information if anyone decided to use our Service.
-          </p>
-          <p>
-            If you choose to use our Service, then you agree to the collection and use of
-            information in relation to this policy. The Personal Information that we collect
-            is used for providing and improving the Service. We will not use or share your
-            information with anyone except as described in this Privacy Policy.
-          </p>
-          <p>
-            The terms used in this Privacy Policy have the same meanings as in our Terms and
-            Conditions, which are accessible at macadamia unless otherwise defined in this
-            Privacy Policy.
-          </p>
-        </div>
+      {SECTIONS.map((section) => (
+        <section key={section.title}>
+          <h2>{section.title}</h2>
+          {section.body.map((p) => <p key={p}>{p}</p>)}
+          {section.list && (
+            <ul>
+              {section.list.map((li) => <li key={li}>{li}</li>)}
+            </ul>
+          )}
+          {section.afterList && <p>{section.afterList}</p>}
+        </section>
+      ))}
 
-        <div className="space-y-12">
-          {SECTIONS.map((section) => (
-            <div key={section.title} className="border-l border-white/10 pl-6 md:pl-8">
-              <h2 className="sf-expanded text-2xl md:text-3xl mb-4">{section.title}</h2>
-              <div className="space-y-4 text-gray-400 text-base md:text-lg leading-relaxed">
-                {section.body.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-                {section.list && (
-                  <ul className="list-disc pl-6 space-y-1">
-                    {section.list.map((li, i) => (
-                      <li key={i}>{li}</li>
-                    ))}
-                  </ul>
-                )}
-                {section.afterList && <p>{section.afterList}</p>}
-              </div>
-            </div>
-          ))}
-
-          <div className="border-l border-white/10 pl-6 md:pl-8">
-            <h2 className="sf-expanded text-2xl md:text-3xl mb-4">Contact Us</h2>
-            <div className="space-y-2 text-gray-400 text-base md:text-lg leading-relaxed">
-              <p>
-                If you have any questions or concerns about this Privacy Policy, please
-                contact us at:
-              </p>
-              <p className="text-white pt-4">cypherbase UG (haftungsbeschränkt)</p>
-              <p>
-                Kolonnenstraße 8, 10827 Berlin
-                <br />
-                support [at] macadamia.app
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </Layout>
+      <h2>Contact Us</h2>
+      <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
+      <p>
+        cypherbase UG (haftungsbeschränkt)
+        <br />
+        Kolonnenstraße 8, 10827 Berlin
+        <br />
+        <a href="mailto:support@macadamia.app">support@macadamia.app</a>
+      </p>
+    </article>
   );
 }
