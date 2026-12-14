@@ -1,29 +1,30 @@
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
+import Layout from "./components/Layout";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-inter",
+const geist = localFont({
+  src: "./fonts/GeistVF.woff",
+  weight: "100 900",
   display: "swap",
 });
 
+const mono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  weight: "100 900",
+  variable: "--mono",
+});
+
 export const metadata = {
-  title: "macadamia Wallet",
-  description: "The first native iOS wallet for the Cashu ecash protocol. Private, instant, non-custodial digital cash.",
+  icons: { apple: "/macadamia.png" },
+  title: { default: "macadamia Wallet", template: "%s · macadamia Wallet" },
+  description: "An open-source Cashu wallet for iPhone. Send and receive bitcoin as ecash or over Lightning.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
-        />
-      </head>
-      <body className={`${inter.variable} antialiased bg-black text-white selection:bg-white selection:text-black`}>
-        {children}
+    <html lang="en">
+      <body className={`${geist.className} ${mono.variable}`}>
+        <Layout>{children}</Layout>
       </body>
     </html>
   );
